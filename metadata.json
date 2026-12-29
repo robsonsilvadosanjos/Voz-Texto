@@ -1,0 +1,6 @@
+{
+  "name": "VozTexto",
+  "description": "Transcreva áudio em texto com IA, detecção de locutores e resumos, e converta texto em áudio natural.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

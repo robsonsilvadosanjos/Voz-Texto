@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name">VozTexto</string>
+    <string name="nav_transcribe">Transcrever</string>
+    <string name="nav_speak">Falar</string>
+    <string name="nav_history">Histórico</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <string name="hero_subtitle">IA multilíngue • Locutores • Resumos</string>
+    <string name="mode_record">Gravar</string>
+    <string name="mode_upload">Enviar</string>
+
+    <string name="record_source_mic">Microfone</string>
+    <string name="record_source_meeting">Reunião</string>
+    <string name="record_source_live">Tempo real</string>
+
+    <string name="upload_drop_title">Toque para escolher áudio ou vídeo</string>
+    <string name="upload_drop_subtitle">MP3, WAV, M4A, OGG, FLAC, MP4 (máx. 20 MB)</string>
+    <string name="upload_or_divider">ou</string>
+    <string name="upload_url_hint">Cole um link direto de áudio (.mp3, .wav, .m4a)</string>
+    <string name="upload_url_helper">Suporta URLs públicas diretas de arquivos de áudio</string>
+
+    <string name="opt_speakers">Identificar locutores</string>
+    <string name="opt_summary">Gerar resumo e tópicos</string>
+    <string name="opt_language">Idioma</string>
+
+    <string name="action_convert">Converter com IA</string>
+    <string name="action_converting">Transcrevendo áudio…</string>
+    <string name="action_choose_file">Selecionar arquivo</string>
+    <string name="action_copy">Copiar</string>
+    <string name="action_export_txt">Exportar .TXT</string>
+    <string name="action_share">Compartilhar</string>
+    <string name="action_listen">Ouvir</string>
+    <string name="action_save_audio">Salvar .MP3</string>
+    <string name="action_polish_script">Melhorar p/ narração</string>
+    <string name="action_speak_now">Reproduzir voz</string>
+    <string name="action_stop_audio">Parar áudio</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_retry">Tentar novamente</string>
+    <string name="action_save_changes">Salvar</string>
+    <string name="action_back">Voltar</string>
+
+    <string name="tts_title">Texto para Áudio</string>
+    <string name="tts_subtitle">Transforme textos e transcrições em voz natural</string>
+    <string name="tts_input_hint">Digite ou cole o texto que deseja transformar em áudio…</string>
+    <string name="tts_speed_label">Velocidade</string>
+    <string name="tts_pitch_label">Tom da voz</string>
+    <string name="tts_voice_label">Voz e idioma</string>
+    <string name="tts_use_last_transcript">Usar última transcrição</string>
+
+    <string name="detail_tab_speakers">Locutores</string>
+    <string name="detail_tab_text">Texto</string>
+    <string name="detail_tab_summary">Resumo</string>
+    <string name="detail_key_points">Pontos principais</string>
+    <string name="detail_no_summary">Nenhum resumo gerado para este item.</string>
+    <string name="detail_generate_summary">Gerar resumo agora</string>
+    <string name="detail_saved_notice">Alterações salvas</string>
+    <string name="detail_copied_notice">Texto copiado para a área de transferência</string>
+    <string name="detail_exported_notice">Arquivo salvo com sucesso</string>
+
+    <string name="history_title">Histórico</string>
+    <string name="history_subtitle">Suas conversões salvas com privacidade no dispositivo</string>
+    <string name="history_search_hint">Buscar transcrições ou textos…</string>
+    <string name="history_empty_title">Nenhuma conversão ainda</string>
+    <string name="history_empty_desc">Grave um áudio, envie um arquivo ou converta um texto em voz para começar.</string>
+    <string name="history_filter_all">Todos</string>
+    <string name="history_filter_stt">Áudio → Texto</string>
+    <string name="history_filter_tts">Texto → Áudio</string>
+
+    <string name="settings_title">Configurações</string>
+    <string name="settings_subtitle">Personalize tema, transcrição e qualidade do áudio</string>
+    <string name="settings_section_appearance">Aparência</string>
+    <string name="settings_theme_label">Escolha o tema visual do aplicativo</string>
+    <string name="settings_section_transcription">Transcrição com IA</string>
+    <string name="settings_default_language">Idioma padrão</string>
+    <string name="settings_section_audio">Texto para Áudio e MP3</string>
+    <string name="settings_mp3_quality">Qualidade de exportação MP3</string>
+    <string name="settings_default_speed">Velocidade padrão da voz</string>
+    <string name="settings_default_pitch">Tom padrão da voz</string>
+    <string name="settings_section_storage">Armazenamento e privacidade</string>
+    <string name="settings_clear_cache">Limpar cache de áudio</string>
+    <string name="settings_clear_history">Limpar histórico local</string>
+    <string name="settings_clear_history_confirm_title">Limpar todo o histórico?</string>
+    <string name="settings_clear_history_confirm_body">Todos os registros salvos neste dispositivo serão removidos permanentemente.</string>
+    <string name="settings_clear_all_action">Apagar tudo</string>
+    <string name="settings_section_about">Sobre</string>
+
+    <string name="permission_mic_title">Permissão de microfone necessária</string>
+    <string name="permission_mic_desc">Permita o acesso ao microfone para gravar áudio ou ditar em tempo real.</string>
+    <string name="permission_mic_button">Permitir microfone</string>
+
+    <string name="privacy_badge">Processamento seguro • Histórico local</string>
+    <string name="delete_confirm_title">Excluir item?</string>
+    <string name="delete_confirm_body">Esta ação remove o registro apenas deste dispositivo e não pode ser desfeita.</string>
+</resources>
