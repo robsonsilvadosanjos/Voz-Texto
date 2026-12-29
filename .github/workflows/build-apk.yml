@@ -65,14 +65,38 @@ jobs:
         run: |
           if [ ! -f app/google-services.json ]; then
             if [ -n "$GOOGLE_SERVICES_JSON" ]; then
-              printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+              TRIMMED="$(printf '%s' "$GOOGLE_SERVICES_JSON" | sed -e 's/^[[:space:]]*//')"
+              if [ "${TRIMMED#\{}" != "$TRIMMED" ]; then
+                printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+              else
+                printf '%s' "$GOOGLE_SERVICES_JSON" | tr -d '\n\r ' | base64 -d > app/google-services.json
+              fi
               echo "app/google-services.json restaurado do secret GOOGLE_SERVICES_JSON."
             else
-              echo "::warning::app/google-services.json não encontrado e secret GOOGLE_SERVICES_JSON não definido. Recursos de IA com Firebase ficarão indisponíveis neste APK."
+              echo "::error::app/google-services.json está ausente no repositório e o secret GOOGLE_SERVICES_JSON não foi configurado em Settings -> Secrets and variables -> Actions. Cancelando o build para não publicar um APK sem Firebase."
+              exit 1
             fi
           else
             echo "app/google-services.json encontrado no repositório."
           fi
+
+          python3 - <<'PY'
+          import json, sys
+          try:
+              with open("app/google-services.json", "r", encoding="utf-8") as f:
+                  data = json.load(f)
+              pkgs = [
+                  c.get("client_info", {}).get("android_client_info", {}).get("package_name")
+                  for c in data.get("client", [])
+              ]
+              if "com.aistudio.voicetext.kpmrxa" not in pkgs:
+                  print(f"::error::google-services.json não contém o package_name com.aistudio.voicetext.kpmrxa (encontrados: {pkgs}).")
+                  sys.exit(1)
+              print("google-services.json validado com sucesso.")
+          except Exception as e:
+              print(f"::error::app/google-services.json inválido: {e}")
+              sys.exit(1)
+          PY
 
       - name: Run unit tests and build Debug APK
         run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --stacktrace
