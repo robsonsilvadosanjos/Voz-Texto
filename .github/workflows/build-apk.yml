@@ -59,6 +59,21 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
+      - name: Configure Firebase google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+              printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+              echo "app/google-services.json restaurado do secret GOOGLE_SERVICES_JSON."
+            else
+              echo "::warning::app/google-services.json não encontrado e secret GOOGLE_SERVICES_JSON não definido. Recursos de IA com Firebase ficarão indisponíveis neste APK."
+            fi
+          else
+            echo "app/google-services.json encontrado no repositório."
+          fi
+
       - name: Run unit tests and build Debug APK
         run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --stacktrace
 

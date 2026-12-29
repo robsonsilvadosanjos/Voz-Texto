@@ -63,5 +63,6 @@ Para publicação manual, basta abrir o repositório no GitHub → **Releases** 
 ## Firebase e privacidade
 
 - O projeto usa **Firebase AI Logic** com **Firebase App Check** (`recaptcha_site_key` em release e provedor de debug em desenvolvimento) — nenhuma chave de API Gemini fica exposta no código-fonte.
+- Para que os recursos de IA funcionem no APK gerado pelo **GitHub Actions**, adicione o conteúdo completo do seu arquivo `app/google-services.json` como secret chamado **`GOOGLE_SERVICES_JSON`** em **Settings → Secrets and variables → Actions → New repository secret** no GitHub (caso o arquivo não esteja no repositório).
 - Ao criar um fork próprio, configure seu próprio projeto Firebase em `app/google-services.json` e a sua chave de App Check correspondente.
 - O histórico e as preferências do usuário ficam armazenados exclusivamente no dispositivo.
