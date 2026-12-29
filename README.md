@@ -49,9 +49,9 @@ export KEY_PASSWORD=sua_senha_chave
 ## Como publicar o APK no GitHub
 
 Este repositório já inclui o workflow [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml), que:
-1. Executa os testes unitários e gera o `VozTexto-debug.apk` automaticamente a cada push em `main`.
+1. Executa os testes unitários e gera o `VozTexto-debug.apk` automaticamente a cada push em `main` / `master` (ou execução manual em **Actions → Build APK & Release → Run workflow**).
 2. Disponibiliza o APK em **Actions → Artifacts**.
-3. Publica o APK automaticamente em **GitHub Releases** quando você cria uma tag de versão:
+3. Publica automaticamente o APK em **GitHub Releases** na release `latest` a cada push (sem precisar criar tag manualmente), ou em uma release versionada ao criar uma tag:
 
 ```bash
 git tag v1.0.0
