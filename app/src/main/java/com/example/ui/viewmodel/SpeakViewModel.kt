@@ -9,6 +9,7 @@ import com.example.audio.TextToSpeechManager
 import com.example.audio.TtsState
 import com.example.audio.VoiceOption
 import com.example.data.ai.GeminiAudioService
+import com.example.data.ai.formatAiErrorMessage
 import com.example.data.model.LanguageOption
 import com.example.data.model.NarrationUiState
 import com.example.data.model.SourceType
@@ -262,12 +263,7 @@ class SpeakViewModel(
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Narration polish failed", e)
-                val rawMessage = e.localizedMessage.orEmpty()
-                val userMessage = if ("Default FirebaseApp is not initialized" in rawMessage) {
-                    "O Firebase não foi configurado neste APK (arquivo google-services.json ausente no build). Configure o secret GOOGLE_SERVICES_JSON no GitHub Actions ou gere o APK com o arquivo presente."
-                } else {
-                    rawMessage.ifBlank { "Não foi possível melhorar o texto." }
-                }
+                val userMessage = formatAiErrorMessage(e, "Não foi possível melhorar o texto.")
                 _form.update {
                     it.copy(narrationState = NarrationUiState.Error(userMessage))
                 }

@@ -43,6 +43,18 @@ private val TRANSIENT_SERVER_ERROR_PHRASES = listOf(
     "deadline exceeded",
 )
 
+fun formatAiErrorMessage(error: Throwable, fallback: String): String {
+    val rawMessage = error.localizedMessage.orEmpty()
+    val lower = rawMessage.lowercase()
+    return when {
+        "default firebaseapp is not initialized" in lower ->
+            "O Firebase não foi configurado neste APK (arquivo google-services.json ausente no build). Configure o secret GOOGLE_SERVICES_JSON no GitHub Actions ou gere o APK com o arquivo presente."
+        "app check" in lower ->
+            "Token do Firebase App Check inválido (Firebase App Check token is invalid). Em APKs de debug abertos fora do AI Studio não há token autorizado. Instale o APK de release (VozTexto-release.apk) ou baixe o APK pelo AI Studio."
+        else -> rawMessage.ifBlank { fallback }
+    }
+}
+
 class GeminiAudioService {
 
     private val transcriptionSchema = Schema.obj(

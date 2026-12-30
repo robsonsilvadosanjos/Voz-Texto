@@ -98,17 +98,58 @@ jobs:
               sys.exit(1)
           PY
 
-      - name: Run unit tests and build Debug APK
-        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --stacktrace
+      - name: Check Firebase App Check config (reCAPTCHA)
+        run: |
+          if [ ! -f app/src/main/res/values/firebase_applet_config.xml ] || ! grep -q 'recaptcha_site_key' app/src/main/res/values/firebase_applet_config.xml; then
+            echo "::warning::app/src/main/res/values/firebase_applet_config.xml ou recaptcha_site_key ausente. O App Check em release pode falhar."
+          else
+            echo "recaptcha_site_key encontrado em firebase_applet_config.xml."
+          fi
+
+      - name: Configure release signing keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          KEYSTORE_FILE="$RUNNER_TEMP/ci-release-upload.jks"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '\n\r ' | base64 -d > "$KEYSTORE_FILE"
+            echo "KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
+            echo "STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "USING_CUSTOM_KEYSTORE=true" >> "$GITHUB_ENV"
+            echo "Usando keystore de release configurada nos Secrets do GitHub."
+          else
+            TEMP_PASS="$(openssl rand -hex 16)"
+            echo "::add-mask::$TEMP_PASS"
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE_FILE" \
+              -storepass "$TEMP_PASS" \
+              -alias upload \
+              -keypass "$TEMP_PASS" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=VozTexto Release,O=VozTexto,C=BR"
+            echo "KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
+            echo "STORE_PASSWORD=$TEMP_PASS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$TEMP_PASS" >> "$GITHUB_ENV"
+            echo "USING_CUSTOM_KEYSTORE=false" >> "$GITHUB_ENV"
+            echo "::warning::Secrets ANDROID_KEYSTORE_BASE64/STORE_PASSWORD/KEY_PASSWORD não definidos. Gerada keystore temporária apenas para este build (se já tiver uma versão antiga instalada, desinstale-a antes de instalar este APK)."
+          fi
+
+      - name: Run unit tests and build Release APK
+        run: ./gradlew :app:testDebugUnitTest :app:assembleRelease --stacktrace
 
       - name: Rename APK for release
-        run: cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/VozTexto-debug.apk
+        run: cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/VozTexto-release.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: VozTexto-debug-apk
-          path: app/build/outputs/apk/debug/VozTexto-debug.apk
+          name: VozTexto-release-apk
+          path: app/build/outputs/apk/release/VozTexto-release.apk
           retention-days: 30
 
       - name: Publish latest GitHub Release on branch push
@@ -120,13 +161,14 @@ jobs:
           target_commitish: ${{ github.sha }}
           make_latest: 'true'
           body: |
-            Build automático do **VozTexto** gerado pelo GitHub Actions a partir da branch `${{ github.ref_name }}`.
-            Baixe o arquivo `VozTexto-debug.apk` abaixo para instalar no Android.
-          files: app/build/outputs/apk/debug/VozTexto-debug.apk
+            Build automático de **release** do **VozTexto** gerado pelo GitHub Actions a partir da branch `${{ github.ref_name }}`.
+            Baixe o arquivo `VozTexto-release.apk` abaixo para instalar no Android (usa reCAPTCHA App Check em vez do provedor de debug).
+            Se você tinha o `VozTexto-debug.apk` instalado anteriormente, desinstale-o antes de instalar esta versão.
+          files: app/build/outputs/apk/release/VozTexto-release.apk
 
       - name: Publish versioned GitHub Release on tag
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/outputs/apk/debug/VozTexto-debug.apk
+          files: app/build/outputs/apk/release/VozTexto-release.apk
           generate_release_notes: true

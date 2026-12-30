@@ -14,6 +14,7 @@ import com.example.audio.PlayerState
 import com.example.audio.PreparedAudioFile
 import com.example.audio.RecordingState
 import com.example.data.ai.GeminiAudioService
+import com.example.data.ai.formatAiErrorMessage
 import com.example.data.model.ConversionUiState
 import com.example.data.model.LanguageOption
 import com.example.data.model.SourceType
@@ -346,12 +347,7 @@ class TranscribeViewModel(
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Transcription failed", e)
-                val rawMessage = e.localizedMessage.orEmpty()
-                val userMessage = if ("Default FirebaseApp is not initialized" in rawMessage) {
-                    "O Firebase não foi configurado neste APK (arquivo google-services.json ausente no build). Configure o secret GOOGLE_SERVICES_JSON no GitHub Actions ou gere o APK com o arquivo presente."
-                } else {
-                    rawMessage.ifBlank { "Não foi possível transcrever o áudio." }
-                }
+                val userMessage = formatAiErrorMessage(e, "Não foi possível transcrever o áudio.")
                 _form.update {
                     it.copy(conversionState = ConversionUiState.Error(userMessage))
                 }
@@ -391,12 +387,9 @@ class TranscribeViewModel(
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Live dictation save failed", e)
+                val userMessage = formatAiErrorMessage(e, "Falha ao processar o ditado ao vivo.")
                 _form.update {
-                    it.copy(
-                        conversionState = ConversionUiState.Error(
-                            e.localizedMessage ?: "Falha ao processar o ditado ao vivo."
-                        )
-                    )
+                    it.copy(conversionState = ConversionUiState.Error(userMessage))
                 }
             }
         }

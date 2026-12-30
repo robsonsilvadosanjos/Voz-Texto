@@ -49,7 +49,7 @@ export KEY_PASSWORD=sua_senha_chave
 ## Como publicar o APK no GitHub
 
 Este repositório já inclui o workflow [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml), que:
-1. Executa os testes unitários e gera o `VozTexto-debug.apk` automaticamente a cada push em `main` / `master` (ou execução manual em **Actions → Build APK & Release → Run workflow**).
+1. Executa os testes unitários e gera o `VozTexto-release.apk` automaticamente a cada push em `main` / `master` (ou execução manual em **Actions → Build APK & Release → Run workflow**). O build de **release** ativa o **reCAPTCHA App Check** em vez do provedor de debug.
 2. Disponibiliza o APK em **Actions → Artifacts**.
 3. Publica automaticamente o APK em **GitHub Releases** na release `latest` a cada push (sem precisar criar tag manualmente), ou em uma release versionada ao criar uma tag:
 
@@ -58,11 +58,12 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-Para publicação manual, basta abrir o repositório no GitHub → **Releases** → **Draft a new release** e anexar o arquivo `app-debug.apk` (ou seu APK de release assinado).
+Para publicação manual, basta abrir o repositório no GitHub → **Releases** → **Draft a new release** e anexar o arquivo `app-release.apk` assinado.
 
 ## Firebase e privacidade
 
 - O projeto usa **Firebase AI Logic** com **Firebase App Check** (`recaptcha_site_key` em release e provedor de debug em desenvolvimento) — nenhuma chave de API Gemini fica exposta no código-fonte.
 - Para que os recursos de IA funcionem no APK gerado pelo **GitHub Actions**, adicione o conteúdo completo do seu arquivo `app/google-services.json` como secret chamado **`GOOGLE_SERVICES_JSON`** em **Settings → Secrets and variables → Actions → New repository secret** no GitHub (caso o arquivo não esteja no repositório).
+- Opcionalmente, configure **`ANDROID_KEYSTORE_BASE64`**, **`STORE_PASSWORD`** e **`KEY_PASSWORD`** nos Secrets do GitHub para assinar sempre com a mesma chave (alias `upload`) e permitir atualizações sem desinstalar o app.
 - Ao criar um fork próprio, configure seu próprio projeto Firebase em `app/google-services.json` e a sua chave de App Check correspondente.
 - O histórico e as preferências do usuário ficam armazenados exclusivamente no dispositivo.
